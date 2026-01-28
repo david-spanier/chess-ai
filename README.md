@@ -1,9 +1,40 @@
-This project implements a playable chess application with a graphical user interface and a computer-controlled opponent.
+# Chess AI
 
-The focus is on implementing classical search algorithms and evaluation heuristics rather than relying on external chess engines. The game logic is based on python-chess, while rendering and interaction are handled with Pygame.
+A playable chess game with a graphical user interface and a computer-controlled opponent.
 
-The AI opponent uses a Negamax search algorithm with alpha–beta pruning. Positions are evaluated heuristically, taking into account material balance, piece-square tables, pawn structure, mobility and king safety. Moves are ordered to improve search efficiency.
+The project focuses on classical search-based AI techniques and handcrafted evaluation heuristics, implemented from scratch and integrated into an interactive application.
 
-The AI runs in a separate thread so that the graphical interface remains responsive while the computer is calculating its move.
+## What this project does
 
-This project was created as an exploration of game-tree search, heuristic evaluation and the integration of algorithms into an interactive application.
+- Playable chess GUI built with `pygame`
+- AI opponent using Negamax search with alpha-beta pruning
+- Position evaluation based on material, piece-square tables and positional heuristics
+- AI computation runs in a background thread to keep the GUI responsive
+
+Game rules and move generation are handled using the `python-chess` library.
+
+## Key technical aspects
+
+- **Search:** Negamax with alpha-beta pruning and simple move ordering
+- **Evaluation:**
+  - material balance
+  - piece-square tables
+  - pawn structure (doubled, isolated, passed pawns)
+  - mobility
+  - basic king safety heuristics
+- **Architecture:**
+  - separation between game logic, AI and rendering
+  - thread-safe background worker for AI move computation
+
+## What I learned
+
+- Practical limits of fixed-depth search
+- Importance of pruning and move ordering
+- Effects of different evaluation components on playing style
+- Challenges of multithreading in interactive applications
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+python main.py
